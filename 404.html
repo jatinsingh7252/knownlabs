@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("kl-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<title>Page Not Found — KnownLabs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<nav class="site" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/index.html" aria-label="KnownLabs home">
+      <img class="logo logo-l" src="/assets/img/logo-k.png" alt="KnownLabs logo">
+      <img class="logo logo-d" src="/assets/img/logo-k-white.png" alt="" aria-hidden="true">
+      <span>Known<span class="labs">Labs</span><span class="dot">.</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="nav-link" href="/index.html">Home</a></li>
+      <li><a class="nav-link" href="/about.html">About Us</a></li>
+      <li><a class="nav-link" href="/services.html">Services</a></li>
+      <li><a class="nav-link" href="/projects.html">Projects</a></li>
+      <li><a class="nav-link" href="/blogs.html">Blogs</a></li>
+      <li><a class="nav-link" href="/founder.html">Founder</a></li>
+      <li><a class="nav-link" href="/faq.html">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/919835059241?text=Hi%20KnownLabs!%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Let&apos;s Talk</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="close" id="mclose" type="button" aria-label="Close menu">✕</button>
+  <a href="/index.html">Home</a>
+  <a href="/about.html">About Us</a>
+  <a href="/services.html">Services</a>
+  <a href="/projects.html">Projects</a>
+  <a href="/blogs.html">Blogs</a>
+  <a href="/founder.html">Founder</a>
+  <a href="/faq.html">FAQ</a>
+  <a class="m-cta" href="https://wa.me/919835059241?text=Hi%20KnownLabs!%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Let's Talk →</a>
+</div>
+
+<main>
+  <header class="page-hero" style="padding-bottom:100px">
+    <div class="wash"></div>
+    <div class="wrap">
+      <div class="eyebrow"><span class="pulse"></span> Error 404</div>
+      <h1>This page isn&apos;t <span class="grad">Known</span> yet.</h1>
+      <p class="sub">The link you followed may be broken or moved. Let&apos;s get you back on track.</p>
+      <div class="hlite-ctas" style="justify-content:center;margin-top:34px">
+        <a class="btn btn-primary" href="/index.html">Back to Home</a>
+        <a class="btn btn-ghost" href="/projects.html">See our work</a>
+      </div>
+    </div>
+  </header>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-bottom" style="border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> KnownLabs. All rights reserved.</span>
+      <span>Designed &amp; built by Known<span style="color:var(--amber)">Labs</span><span style="color:var(--amber)">.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

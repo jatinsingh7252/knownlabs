@@ -85,6 +85,27 @@ drop trigger if exists trg_faqs_updated on public.faqs;
 create trigger trg_faqs_updated before update on public.faqs
   for each row execute function public.handle_updated_at();
 
+-- ---------- blogs ----------
+create table if not exists public.blogs (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text not null unique,
+  excerpt text,
+  content text not null,
+  category text not null default 'Website Development',
+  cover_image text,
+  author text not null default 'Jatin Singh',
+  read_time text not null default '4 min read',
+  sort_order int not null default 0,
+  is_published boolean not null default true,
+  published_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+drop trigger if exists trg_blogs_updated on public.blogs;
+create trigger trg_blogs_updated before update on public.blogs
+  for each row execute function public.handle_updated_at();
+
 -- ============ Admin allowlist ============
 -- Only users listed here can manage content. Every other authenticated
 -- user gets no write access. Add your login user after creating it:
@@ -113,6 +134,7 @@ alter table public.projects enable row level security;
 alter table public.services enable row level security;
 alter table public.testimonials enable row level security;
 alter table public.faqs enable row level security;
+alter table public.blogs enable row level security;
 
 -- public can read published content
 drop policy if exists "public read published projects" on public.projects;
@@ -126,6 +148,9 @@ create policy "public read published testimonials" on public.testimonials
   for select to anon, authenticated using (is_published = true);
 drop policy if exists "public read published faqs" on public.faqs;
 create policy "public read published faqs" on public.faqs
+  for select to anon, authenticated using (is_published = true);
+drop policy if exists "public read published blogs" on public.blogs;
+create policy "public read published blogs" on public.blogs
   for select to anon, authenticated using (is_published = true);
 
 -- anyone can submit an inquiry; only signed-in admins can read/manage them
@@ -148,6 +173,9 @@ create policy "admin full access testimonials" on public.testimonials
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 drop policy if exists "admin full access faqs" on public.faqs;
 create policy "admin full access faqs" on public.faqs
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin full access blogs" on public.blogs;
+create policy "admin full access blogs" on public.blogs
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 -- ============ Storage: site-images bucket ============
