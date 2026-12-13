@@ -52,8 +52,20 @@
   document.body.prepend(prog);
 
   let scrollTick = false;
+  let io = null;
+  function revealVisible() {
+    const h = window.innerHeight || document.documentElement.clientHeight;
+    $$(".reveal:not(.in)").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top <= h + 80) {
+        el.classList.add("in");
+        if (io) io.unobserve(el);
+      }
+    });
+  }
   function onScroll() {
     if (nav) nav.classList.toggle("scrolled", window.scrollY > 24);
+    revealVisible();
     if (!scrollTick) {
       scrollTick = true;
       requestAnimationFrame(() => {
@@ -97,10 +109,11 @@
     });
   });
 
-  const io = new IntersectionObserver((entries) => {
+  io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
   $$(".reveal").forEach(el => io.observe(el));
+  revealVisible();
 
   /* ---------- hero entrance (above-the-fold) ---------- */
   $$(".hlite .reveal, .mani-hero .reveal, .idx-hero .reveal, .mag-hero .reveal, .page-hero .reveal").forEach((el) => {
@@ -309,7 +322,7 @@
     <div class="idx-row${i === 0 ? " open" : ""}">
       <button class="idx-head" type="button" aria-expanded="${i === 0 ? "true" : "false"}">
         <span class="idx-num">/ 0${(i % 6) + 1}</span>
-        <span class="idx-title">${esc(s.title)}</span>
+        <h2 class="idx-title">${esc(s.title)}</h2>
         <span class="idx-tag">${IDX_TAGS[i % IDX_TAGS.length]}</span>
         <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       </button>
@@ -381,9 +394,26 @@
     return out.join("");
   }
 
+  const STATIC_BLOG_SLUGS = new Set([
+    "custom-website-cost-india",
+    "ui-ux-mistakes-killing-conversions",
+    "local-seo-checklist-bengaluru",
+    "website-vs-mobile-app-startup",
+    "short-form-reels-brand-hook-guide"
+  ]);
+  const IN_BLOG_SUBDIR = /\/blog\//i.test(location.pathname);
+
+  function blogHref(slug) {
+    const s = String(slug || "");
+    if (STATIC_BLOG_SLUGS.has(s)) {
+      return (IN_BLOG_SUBDIR ? "" : "blog/") + encodeURIComponent(s) + ".html";
+    }
+    return (IN_BLOG_SUBDIR ? "../" : "") + "blog.html?slug=" + encodeURIComponent(s);
+  }
+
   function blogCard(b) {
     const dateStr = fmtBlogDate(b.published_at || b.created_at);
-    const href = "blog.html?slug=" + encodeURIComponent(b.slug || "");
+    const href = blogHref(b.slug);
     const cover = b.cover_image ? `<div class="blog-cover"><img src="${esc(b.cover_image)}" alt="${esc(b.title)}" loading="lazy" decoding="async"></div>` : "";
     return `
     <a class="blog-card reveal" href="${href}">
@@ -512,7 +542,10 @@
           postMount.innerHTML = `<div class="blog-empty"><h2>Article not found</h2><p style="margin:12px 0 22px">The article you are looking for may have moved or been unpublished.</p><a class="btn btn-primary" href="blogs.html">Browse all articles</a></div>`;
         } else {
           document.title = post.title + " — KnownLabs Blog";
-          const postUrl = "https://knownlabs.vercel.app/blog.html?slug=" + encodeURIComponent(post.slug);
+          const isStatic = STATIC_BLOG_SLUGS.has(post.slug);
+          const postUrl = isStatic
+            ? "https://knownlabs.vercel.app/blog/" + encodeURIComponent(post.slug) + ".html"
+            : "https://knownlabs.vercel.app/blog.html?slug=" + encodeURIComponent(post.slug);
           const descMeta = document.querySelector('meta[name="description"]');
           if (descMeta && post.excerpt) descMeta.setAttribute("content", post.excerpt);
           const canon = document.querySelector('link[rel="canonical"]');
@@ -523,8 +556,15 @@
           if (ogD && post.excerpt) ogD.setAttribute("content", post.excerpt);
           const ogU = document.querySelector('meta[property="og:url"]');
           if (ogU) ogU.setAttribute("content", postUrl);
-          const ld = document.createElement("script");
-          ld.type = "application/ld+json";
+          const crumbTitle = $("[data-blog-crumb]");
+          if (crumbTitle) crumbTitle.textContent = post.title;
+          let ld = document.getElementById("article-ld");
+          if (!ld) {
+            ld = document.createElement("script");
+            ld.id = "article-ld";
+            ld.type = "application/ld+json";
+            document.head.appendChild(ld);
+          }
           ld.textContent = JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
@@ -536,7 +576,6 @@
             "mainEntityOfPage": postUrl,
             "image": post.cover_image || "https://knownlabs.vercel.app/assets/img/og-image.png"
           });
-          document.head.appendChild(ld);
 
           const cover = post.cover_image ? `<div class="article-cover"><img src="${esc(post.cover_image)}" alt="${esc(post.title)}"></div>` : "";
           const dateStr = fmtBlogDate(post.published_at || post.created_at);
@@ -561,6 +600,7 @@
             if (related.length) {
               relMount.innerHTML = related.map(blogCard).join("");
               $$(".reveal", relMount).forEach(el => io.observe(el));
+              revealVisible();
             } else {
               const sec = relMount.closest("section");
               if (sec) sec.style.display = "none";
@@ -569,6 +609,7 @@
         }
       } catch (e) { console.warn("blog-post:", e); }
     }
+    revealVisible();
   }
 
   /* ---------- contact form ---------- */
@@ -587,6 +628,19 @@
   const form = $("#contact-form");
   if (form) {
     const note = $("#form-note");
+    const params = new URLSearchParams(location.search);
+    const qService = params.get("service");
+    const qBundle = params.get("bundle");
+    if (qService && form.elements.service) {
+      const target = qService.trim().toLowerCase();
+      const match = Array.from(form.elements.service.options).find(
+        o => o.value.toLowerCase() === target || o.text.toLowerCase() === target
+      );
+      if (match) form.elements.service.value = match.value;
+    }
+    if (qBundle && form.elements.message && !form.elements.message.value.trim()) {
+      form.elements.message.value = "Interested in the " + qBundle.trim() + " package. ";
+    }
     function setNote(msg, cls, asHtml) {
       if (!note) return;
       note.className = "form-note" + (cls ? " " + cls : "");
@@ -600,6 +654,9 @@
       const els = form.elements;
       const name = els.name.value.trim();
       const contactRaw = els.contact.value.trim();
+      const company = els.company ? els.company.value.trim() : "";
+      const budget = els.budget ? els.budget.value.trim() : "";
+      const timeline = els.timeline ? els.timeline.value.trim() : "";
       const message = els.message.value.trim();
       const check = isValidContact(contactRaw);
 
@@ -619,12 +676,18 @@
         return;
       }
 
+      const meta = [];
+      if (company) meta.push("Brand: " + company);
+      if (budget) meta.push("Budget: " + budget);
+      if (timeline) meta.push("Timeline: " + timeline);
+      const fullMessage = meta.length ? meta.join(" | ") + "\n\n" + message : message;
+
       const data = {
         name,
         email: check.isEmail ? contactRaw : null,
         phone: check.isEmail ? null : contactRaw,
         service: els.service.value,
-        message
+        message: fullMessage
       };
 
       const orig = btn.innerHTML;
@@ -632,8 +695,12 @@
       btn.textContent = "Sending…";
       setNote("");
 
-      const msg = "Hi KnownLabs! I'm " + data.name + " (" + contactRaw + "). I'm interested in: " +
-        data.service + ". " + data.message;
+      const msg = "Hi KnownLabs! I'm " + data.name +
+        (company ? " from " + company : "") +
+        " (" + contactRaw + "). I'm interested in: " + data.service +
+        (budget ? " | Budget: " + budget : "") +
+        (timeline ? " | Timeline: " + timeline : "") +
+        ". " + message;
       const waHref = KL.waLink(msg);
 
       try {

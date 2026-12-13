@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("kl-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<title>Services — KnownLabs</title>
-<meta name="description" content="KnownLabs services: website development, UI/UX design, app development, SEO, social media management, and video editing.">
+<title>Digital Agency Services in Bengaluru — KnownLabs</title>
+<meta name="description" content="Explore KnownLabs agency services in Bengaluru: custom web development, UI/UX design, mobile apps, technical SEO, social media management, and video editing.">
 <link rel="canonical" href="https://knownlabs.vercel.app/services.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KnownLabs">
 <meta property="og:url" content="https://knownlabs.vercel.app/services.html">
-<meta property="og:title" content="Services — KnownLabs">
-<meta property="og:description" content="KnownLabs services: website development, UI/UX design, app development, SEO, social media management, and video editing.">
+<meta property="og:title" content="Digital Agency Services in Bengaluru — KnownLabs">
+<meta property="og:description" content="Explore KnownLabs agency services in Bengaluru: custom web development, UI/UX design, mobile apps, technical SEO, social media management, and video editing.">
 <meta property="og:image" content="https://knownlabs.vercel.app/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Services — KnownLabs">
-<meta name="twitter:description" content="KnownLabs services: website development, UI/UX design, app development, SEO, social media management, and video editing.">
+<meta name="twitter:title" content="Digital Agency Services in Bengaluru — KnownLabs">
+<meta name="twitter:description" content="Explore KnownLabs agency services in Bengaluru: custom web development, UI/UX design, mobile apps, technical SEO, social media management, and video editing.">
 <meta name="twitter:image" content="https://knownlabs.vercel.app/assets/img/og-image.png">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,39 +32,26 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "KnownLabs Services",
-  "url": "https://knownlabs.vercel.app/services.html",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Website Development"
+      "@type": "ItemList",
+      "name": "KnownLabs Services",
+      "url": "https://knownlabs.vercel.app/services.html",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "name": "Website Development", "provider": { "@type": "Organization", "name": "KnownLabs" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "name": "UI/UX Design", "provider": { "@type": "Organization", "name": "KnownLabs" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "name": "App Development", "provider": { "@type": "Organization", "name": "KnownLabs" } } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "Service", "name": "SEO", "provider": { "@type": "Organization", "name": "KnownLabs" } } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "Social Media Management", "provider": { "@type": "Organization", "name": "KnownLabs" } } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "Service", "name": "Video Editing", "provider": { "@type": "Organization", "name": "KnownLabs" } } }
+      ]
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "UI/UX Design"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "App Development"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "SEO"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "name": "Social Media Management"
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "name": "Video Editing"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://knownlabs.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://knownlabs.vercel.app/services.html" }
+      ]
     }
   ]
 }
@@ -74,13 +61,13 @@
 
 <nav class="site" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="KnownLabs home">
+    <a class="brand" href="./" aria-label="KnownLabs home">
       <img class="logo logo-l" src="assets/img/logo-k.png" alt="KnownLabs logo">
       <img class="logo logo-d" src="assets/img/logo-k-white.png" alt="" aria-hidden="true">
       <span>Known<span class="labs">Labs</span><span class="dot">.</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="./">Home</a></li>
       <li><a class="nav-link" href="about.html">About Us</a></li>
       <li><a class="nav-link spy-active" href="services.html">Services</a></li>
       <li><a class="nav-link" href="projects.html">Projects</a></li>
@@ -101,7 +88,7 @@
 
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <button class="close" id="mclose" type="button" aria-label="Close menu">✕</button>
-  <a href="index.html">Home</a>
+  <a href="./">Home</a>
   <a href="about.html">About Us</a>
   <a href="services.html">Services</a>
   <a href="projects.html">Projects</a>
@@ -115,6 +102,10 @@
 <!-- INDEX HERO -->
 <header class="idx-hero">
   <div class="wrap">
+    <nav class="crumbs reveal" aria-label="Breadcrumb">
+      <a href="./">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Services</span>
+    </nav>
     <div class="idx-count reveal"><span class="pulse"></span> The Index — 06 services</div>
     <h1 class="reveal">Everything your brand needs, <span class="n">under one roof.</span></h1>
     <p class="sub reveal">Tap a service to see what's inside. Pick one — or hand us the whole journey from brand to growth.</p>
@@ -128,7 +119,7 @@
         <div class="idx-row open">
           <button class="idx-head" type="button" aria-expanded="true">
             <span class="idx-num">/ 01</span>
-            <span class="idx-title">Website Development</span>
+            <h2 class="idx-title">Website Development</h2>
             <span class="idx-tag">Design &amp; Build</span>
             <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
@@ -141,7 +132,7 @@
         <div class="idx-row">
           <button class="idx-head" type="button" aria-expanded="false">
             <span class="idx-num">/ 02</span>
-            <span class="idx-title">UI/UX Design</span>
+            <h2 class="idx-title">UI/UX Design</h2>
             <span class="idx-tag">Design</span>
             <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
@@ -154,7 +145,7 @@
         <div class="idx-row">
           <button class="idx-head" type="button" aria-expanded="false">
             <span class="idx-num">/ 03</span>
-            <span class="idx-title">App Development</span>
+            <h2 class="idx-title">App Development</h2>
             <span class="idx-tag">Build</span>
             <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
@@ -167,7 +158,7 @@
         <div class="idx-row">
           <button class="idx-head" type="button" aria-expanded="false">
             <span class="idx-num">/ 04</span>
-            <span class="idx-title">SEO</span>
+            <h2 class="idx-title">SEO</h2>
             <span class="idx-tag">Growth</span>
             <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
@@ -180,7 +171,7 @@
         <div class="idx-row">
           <button class="idx-head" type="button" aria-expanded="false">
             <span class="idx-num">/ 05</span>
-            <span class="idx-title">Social Media Management</span>
+            <h2 class="idx-title">Social Media Management</h2>
             <span class="idx-tag">Growth</span>
             <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
@@ -193,7 +184,7 @@
         <div class="idx-row">
           <button class="idx-head" type="button" aria-expanded="false">
             <span class="idx-num">/ 06</span>
-            <span class="idx-title">Video Editing</span>
+            <h2 class="idx-title">Video Editing</h2>
             <span class="idx-tag">Content</span>
             <span class="idx-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
@@ -225,6 +216,9 @@
             <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Full website, SEO-ready</li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Social profiles setup</li>
           </ul>
+          <div class="bundle-cta">
+            <a class="bundle-link" href="./?service=Website%20Development&amp;bundle=Launch%20Pack#contact">Request Launch Pack quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
         </div>
         <div class="bundle">
           <div class="bnum">Bundle — 02</div>
@@ -235,6 +229,9 @@
             <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monthly SEO &amp; content</li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Social media management</li>
           </ul>
+          <div class="bundle-cta">
+            <a class="bundle-link" href="./?service=SEO&amp;bundle=Growth%20Engine#contact">Request Growth Engine quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
         </div>
         <div class="bundle">
           <div class="bnum">Bundle — 03</div>
@@ -245,7 +242,45 @@
             <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Reels, shorts &amp; creatives</li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Posting &amp; scheduling</li>
           </ul>
+          <div class="bundle-cta">
+            <a class="bundle-link" href="./?service=Video%20Editing&amp;bundle=Content%20Studio#contact">Request Content Studio quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT MODELS -->
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:42px">
+      <div class="kicker">Engagement Models</div>
+      <h2>Two clear ways <span class="grad">to work together.</span></h2>
+      <p>Start with a focused fixed-scope build or partner with us monthly for ongoing growth.</p>
+    </div>
+    <div class="engage-grid">
+      <div class="engage-card featured reveal">
+        <div class="kicker">Fixed Scope</div>
+        <h3>Project Sprint (Build &amp; Launch)</h3>
+        <p>Best for businesses launching a new website, redesigning a product UI, or shipping a custom MVP with itemised pricing.</p>
+        <ul>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Itemised deliverables &amp; clear milestones before kickoff</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Staging preview link so you test every screen live</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Full source code, SEO setup &amp; launch handover</li>
+        </ul>
+        <a class="btn btn-primary" href="./?bundle=Project%20Sprint#contact">Scope a project sprint</a>
+      </div>
+      <div class="engage-card reveal">
+        <div class="kicker">Ongoing Partner</div>
+        <h3>Monthly Growth Retainer</h3>
+        <p>Best for established brands that want continuous technical SEO, website iteration, social content, and short-form video.</p>
+        <ul>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Dedicated content, reels &amp; monthly SEO execution</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Direct founder WhatsApp channel — zero ticket queues</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Transparent monthly performance &amp; roadmap review</li>
+        </ul>
+        <a class="btn btn-ghost" href="./?service=SEO&amp;bundle=Monthly%20Retainer#contact">Discuss a retainer</a>
       </div>
     </div>
   </div>
@@ -286,17 +321,16 @@
         <img class="logo logo-l" src="assets/img/logo-k.png" alt="KnownLabs logo">
         <img class="logo logo-d" src="assets/img/logo-k-white.png" alt="" aria-hidden="true">
         <div class="f-word">Known<span class="labs">Labs</span><span class="dot">.</span></div>
-        <p>A full-stack digital agency — design, technology, and growth under one roof.</p>
+        <p>A full-stack digital agency in Bengaluru — design, technology, and growth under one roof.</p>
         <div class="socials">
           <a href="https://www.instagram.com/knownlabs.in" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
           <a href="https://www.linkedin.com/in/dev-jatinsingh/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-          <a href="https://knownlabs.vercel.app/" target="_blank" rel="noopener" aria-label="Website"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></a>
         </div>
       </div>
       <div>
         <h4>Explore</h4>
         <ul class="f-links">
-          <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+          <li><a href="./">Home</a></li><li><a href="about.html">About Us</a></li>
           <li><a href="services.html">Services</a></li><li><a href="projects.html">Projects</a></li>
           <li><a href="blogs.html">Blogs</a></li>
         </ul>
@@ -305,22 +339,26 @@
         <h4>Company</h4>
         <ul class="f-links">
           <li><a href="founder.html">Founder</a></li><li><a href="faq.html">FAQ</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="./#contact">Contact</a></li>
         </ul>
       </div>
       <div>
         <h4>Get in touch</h4>
         <ul class="f-links">
+          <li><a href="tel:+919835059241">+91 98350 59241</a></li>
           <li><a href="https://wa.me/919835059241?text=Hi%20KnownLabs!%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://www.instagram.com/knownlabs.in" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://knownlabs.vercel.app/" target="_blank" rel="noopener">Website</a></li>
-          <li><a href="index.html#contact">Send an inquiry</a></li>
+          <li><a href="./#contact">Send an inquiry</a></li>
         </ul>
       </div>
     </div>
     <div class="f-bottom">
       <span>© <span data-year>2026</span> KnownLabs. All rights reserved.</span>
-          <span>Designed &amp; built by Known<span style="color:var(--amber)">Labs</span><span style="color:var(--amber)">.</span></span>
+      <div class="f-legal">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <span>Designed &amp; built by Known<span style="color:var(--amber)">Labs</span><span style="color:var(--amber)">.</span></span>
+      </div>
     </div>
   </div>
 </footer>
