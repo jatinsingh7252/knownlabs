@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#141416"/>
+  <radialGradient id="g" cx="72%" cy="68%" r="65%">
+    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#141416" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <g stroke="#2a2a2f" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800"/>
+    <path d="M160 0v450M320 0v450M480 0v450M640 0v450"/>
+  </g>
+  <rect x="112" y="76" width="576" height="58" rx="29" fill="#1d1d22" stroke="#3a3a42" stroke-width="1.5"/>
+  <circle cx="152" cy="105" r="11" stroke="#f59e0b" stroke-width="2.4"/>
+  <path d="m160 113 7 7" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="184" y="99" width="248" height="12" rx="6" fill="#d4d4d8"/>
+  <rect x="112" y="162" width="576" height="214" rx="18" fill="#1b1b1f" stroke="#2f2f35" stroke-width="1.5"/>
+  <path d="M164 330 264 294 352 308 456 238 548 252 638 192" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="638" cy="192" r="7" fill="#f59e0b"/>
+  <circle cx="456" cy="238" r="5" fill="#ffffff"/>
+  <rect x="156" y="196" width="128" height="12" rx="6" fill="#f59e0b"/>
+  <rect x="156" y="218" width="188" height="8" rx="4" fill="#52525b"/>
+</svg>
