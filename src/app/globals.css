@@ -29,9 +29,9 @@
   --shadow-sm: 0 10px 24px -16px rgba(13, 13, 14, 0.12);
   --r: 18px;
   --nav-h: 78px;
-  --font-d: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-b: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-h: var(--font-hand), "Caveat", cursive, sans-serif;
+  --font-d: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-b: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-h: "Caveat", cursive, sans-serif;
 }
 
 html {

@@ -9,6 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/caveat": "^6.0.2",
+    "@fontsource/inter": "^6.0.2",
+    "@fontsource/plus-jakarta-sans": "^6.0.2",
     "@supabase/supabase-js": "^2.57.4",
     "framer-motion": "^12.15.0",
     "lucide-react": "^0.511.0",

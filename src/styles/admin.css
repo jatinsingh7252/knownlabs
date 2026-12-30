@@ -22,7 +22,7 @@
       }
       
       .admin-shell {
-        font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
         background: var(--bg);
         color: var(--ink);
         min-height: 100vh;
@@ -30,7 +30,7 @@
         line-height: 1.5;
       }
       .admin-shell h1, .admin-shell h2, .admin-shell h3, .admin-shell .font-d {
-        font-family: var(--font-syne), "Syne", system-ui, sans-serif;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       }
       .hidden {
         display: none !important;
