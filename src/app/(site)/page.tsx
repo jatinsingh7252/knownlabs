@@ -33,11 +33,20 @@ export const metadata: Metadata = {
     title: "KnownLabs — Web Development, UI/UX & SEO Agency Bengaluru",
     description:
       "KnownLabs is a full-stack digital agency in Bengaluru building custom websites, mobile apps, UI/UX design, SEO, social media, and video editing.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "KnownLabs — Web Development, UI/UX & SEO Agency Bengaluru",
     description:
       "KnownLabs is a full-stack digital agency in Bengaluru building custom websites, mobile apps, UI/UX design, SEO, social media, and video editing.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 
@@ -172,7 +181,7 @@ export default async function HomePage() {
           <div className="hlite-top">
             <span>KNOWNLABS — BENGALURU, INDIA</span>
             <span className="hlite-status">
-              <i /> Accepting New Projects · 2026
+              <i /> Accepting New Projects · 2027
             </span>
           </div>
 

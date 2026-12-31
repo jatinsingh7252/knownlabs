@@ -17,11 +17,20 @@ export const metadata: Metadata = {
     title: "Agency Pricing, Timelines & Process FAQ — KnownLabs",
     description:
       "Get straight answers about KnownLabs website pricing, project timelines, Google SEO setup, post-launch maintenance, and founder-led collaboration.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "Agency Pricing, Timelines & Process FAQ — KnownLabs",
     description:
       "Get straight answers about KnownLabs website pricing, project timelines, Google SEO setup, post-launch maintenance, and founder-led collaboration.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 

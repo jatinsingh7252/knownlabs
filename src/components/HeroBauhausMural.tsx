@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface ShapeCell {
@@ -73,11 +73,7 @@ function ShapeSvg({ cell }: { cell: ShapeCell }) {
   if (cell.kind === "center-logo") {
     return (
       <div className="mural-center-badge" style={{ background: cell.color }}>
-        <img
-          src="/assets/img/logo-k.png"
-          alt="KnownLabs mark"
-          aria-hidden="true"
-        />
+        <img src="/assets/img/logo-k.png" alt="" aria-hidden="true" />
       </div>
     );
   }
@@ -130,6 +126,13 @@ function ShapeSvg({ cell }: { cell: ShapeCell }) {
 
 export function HeroBauhausMural() {
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   return (
     <div className="mural-band">
@@ -154,23 +157,23 @@ export function HeroBauhausMural() {
                 gridRow: cell.row,
               }}
               initial={
-                reduced
-                  ? undefined
-                  : { opacity: 0, scale: 0.78 }
+                skipMotion
+                  ? false
+                  : { opacity: 0.9, scale: 0.88 }
               }
-              animate={
-                reduced
-                  ? undefined
-                  : { opacity: 1, scale: 1 }
+              animate={{ opacity: 1, scale: 1 }}
+              transition={
+                skipMotion
+                  ? { duration: 0 }
+                  : {
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 22,
+                      delay: cell.delay,
+                    }
               }
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 22,
-                delay: cell.delay,
-              }}
               whileHover={
-                reduced
+                skipMotion
                   ? undefined
                   : {
                       scale: cell.kind === "center-logo" ? 1.1 : 1.05,

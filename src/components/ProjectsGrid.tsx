@@ -1,12 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ProjectItem } from "@/lib/supabase";
 
 export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
   const [openSlugs, setOpenSlugs] = useState<Record<string, boolean>>({});
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   const toggle = (key: string) => {
     setOpenSlugs((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -26,19 +33,21 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
             key={key}
             className={`work-card${isOpen ? " open" : ""}`}
             initial={
-              reduced ? undefined : { opacity: 0, y: 24, scale: 0.97 }
+              skipMotion ? false : { opacity: 0, y: 20, scale: 0.98 }
             }
-            whileInView={
-              reduced ? undefined : { opacity: 1, y: 0, scale: 1 }
-            }
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.12 }}
-            whileHover={reduced ? undefined : { y: -4 }}
-            transition={{
-              type: "spring",
-              stiffness: 260,
-              damping: 24,
-              delay: (idx % 2) * 0.07,
-            }}
+            whileHover={skipMotion ? undefined : { y: -4 }}
+            transition={
+              skipMotion
+                ? { duration: 0 }
+                : {
+                    type: "spring",
+                    stiffness: 260,
+                    damping: 24,
+                    delay: (idx % 2) * 0.07,
+                  }
+            }
           >
             {cats.length ? (
               <div className="work-tags">
@@ -78,12 +87,10 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
                   {isOpen ? (
                     <motion.div
                       className="work-more"
-                      initial={reduced ? undefined : { height: 0, opacity: 0 }}
-                      animate={
-                        reduced ? undefined : { height: "auto", opacity: 1 }
-                      }
-                      exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      initial={skipMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={skipMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: skipMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <ul>
                         {delivs.map((d) => (

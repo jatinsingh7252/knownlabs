@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { fmtBlogDate, type BlogPost } from "@/lib/supabase";
@@ -45,6 +45,13 @@ export function BlogCard({ post }: { post: BlogPost }) {
 export function BlogDirectory({ blogs }: { blogs: BlogPost[] }) {
   const [activeCat, setActiveCat] = useState("All");
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   const categories = useMemo(
     () => [
@@ -73,6 +80,7 @@ export function BlogDirectory({ blogs }: { blogs: BlogPost[] }) {
                 key={cat}
                 className={`blog-chip${active ? " active" : ""}`}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setActiveCat(cat)}
               >
                 {active ? (
@@ -95,21 +103,23 @@ export function BlogDirectory({ blogs }: { blogs: BlogPost[] }) {
             filtered.map((post, idx) => (
               <motion.div
                 key={post.id || post.slug}
-                layout={!reduced}
+                layout={!skipMotion}
                 initial={
-                  reduced ? undefined : { opacity: 0, y: 18, scale: 0.96 }
+                  skipMotion ? false : { opacity: 0, y: 18, scale: 0.96 }
                 }
-                animate={
-                  reduced ? undefined : { opacity: 1, y: 0, scale: 1 }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={skipMotion ? undefined : { opacity: 0, scale: 0.95 }}
+                whileHover={skipMotion ? undefined : { y: -4 }}
+                transition={
+                  skipMotion
+                    ? { duration: 0 }
+                    : {
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 24,
+                        delay: Math.min(idx * 0.045, 0.25),
+                      }
                 }
-                exit={reduced ? undefined : { opacity: 0, scale: 0.95 }}
-                whileHover={reduced ? undefined : { y: -4 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 280,
-                  damping: 24,
-                  delay: Math.min(idx * 0.045, 0.25),
-                }}
               >
                 <BlogCard post={post} />
               </motion.div>

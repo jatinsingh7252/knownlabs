@@ -14,11 +14,20 @@ export const metadata: Metadata = {
     title: "Terms of Service — KnownLabs Digital Agency, Bengaluru",
     description:
       "Terms of Service for engaging KnownLabs for custom website development, UI/UX design, mobile app development, SEO, social media management, and video production.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "Terms of Service — KnownLabs Digital Agency, Bengaluru",
     description:
       "Terms of Service for engaging KnownLabs for custom website development, UI/UX design, mobile app development, SEO, social media management, and video production.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 
@@ -48,7 +57,7 @@ export default function TermsPage() {
           </nav>
           <h1>Terms of Service</h1>
           <p className="legal-meta">
-            Last updated: October 2026 · KnownLabs Digital Agency, Bengaluru,
+            Last updated: January 2027 · KnownLabs Digital Agency, Bengaluru,
             Karnataka, India
           </p>
         </Reveal>

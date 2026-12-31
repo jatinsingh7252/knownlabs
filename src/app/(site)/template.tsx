@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 export default function SiteTemplate({
@@ -9,16 +9,22 @@ export default function SiteTemplate({
   children: React.ReactNode;
 }) {
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
 
-  if (reduced) {
-    return <>{children}</>;
-  }
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12, scale: 0.994 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+      initial={skipMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: skipMotion ? 0 : 0.28,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>

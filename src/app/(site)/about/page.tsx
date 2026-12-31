@@ -14,11 +14,20 @@ export const metadata: Metadata = {
     title: "About KnownLabs — Founder-Led Digital Agency Bengaluru",
     description:
       "Meet KnownLabs, a Bengaluru digital agency led directly by its founder — offering custom websites, UI/UX, mobile apps, SEO, and growth under one roof.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "About KnownLabs — Founder-Led Digital Agency Bengaluru",
     description:
       "Meet KnownLabs, a Bengaluru digital agency led directly by its founder — offering custom websites, UI/UX, mobile apps, SEO, and growth under one roof.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 

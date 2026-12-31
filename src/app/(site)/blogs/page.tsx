@@ -17,11 +17,20 @@ export const metadata: Metadata = {
     title: "Digital Strategy, SEO & Web Design Blogs — KnownLabs",
     description:
       "Read practical playbooks from KnownLabs Bengaluru covering website pricing in India, UI/UX conversion optimization, local SEO, app builds, and Reels.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "Digital Strategy, SEO & Web Design Blogs — KnownLabs",
     description:
       "Read practical playbooks from KnownLabs Bengaluru covering website pricing in India, UI/UX conversion optimization, local SEO, app builds, and Reels.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 

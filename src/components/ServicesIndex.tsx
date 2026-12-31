@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { waLink, type ServiceItem } from "@/lib/supabase";
 
@@ -16,6 +16,13 @@ const IDX_TAGS = [
 export function ServicesIndex({ services }: { services: ServiceItem[] }) {
   const [openIdx, setOpenIdx] = useState<number>(0);
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   return (
     <div className="idx">
@@ -48,14 +55,10 @@ export function ServicesIndex({ services }: { services: ServiceItem[] }) {
               {isOpen ? (
                 <motion.div
                   className="idx-body"
-                  initial={
-                    reduced ? undefined : { height: 0, opacity: 0 }
-                  }
-                  animate={
-                    reduced ? undefined : { height: "auto", opacity: 1 }
-                  }
-                  exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  initial={skipMotion ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={skipMotion ? undefined : { height: 0, opacity: 0 }}
+                  transition={{ duration: skipMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="idx-body-in">
                     <span className="sp" />

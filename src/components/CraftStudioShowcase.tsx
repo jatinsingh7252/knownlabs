@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { waLink, type ServiceItem } from "@/lib/supabase";
@@ -31,6 +31,13 @@ export function CraftStudioShowcase({
   const items = services.slice(0, 6);
   const [activeIdx, setActiveIdx] = useState(0);
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   if (!items.length) return null;
 
@@ -93,13 +100,13 @@ export function CraftStudioShowcase({
         </div>
 
         <div className="studio-stage" role="tabpanel">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={active.id || active.slug || activeIdx}
-              initial={reduced ? undefined : { opacity: 0, y: 10 }}
-              animate={reduced ? undefined : { opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              initial={skipMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={skipMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: skipMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
               style={{ display: "flex", flexDirection: "column", gap: "16px" }}
             >
               <div className="stage-top">
@@ -120,11 +127,11 @@ export function CraftStudioShowcase({
                       <motion.span
                         key={d}
                         className="stage-chip"
-                        initial={reduced ? undefined : { opacity: 0, y: 6 }}
-                        animate={reduced ? undefined : { opacity: 1, y: 0 }}
+                        initial={skipMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          duration: 0.22,
-                          delay: 0.04 + ci * 0.04,
+                          duration: skipMotion ? 0 : 0.22,
+                          delay: skipMotion ? 0 : 0.04 + ci * 0.04,
                         }}
                       >
                         <i aria-hidden="true">✓</i>

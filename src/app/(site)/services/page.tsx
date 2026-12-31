@@ -17,11 +17,20 @@ export const metadata: Metadata = {
     title: "Digital Agency Services in Bengaluru — KnownLabs",
     description:
       "Explore KnownLabs agency services in Bengaluru: custom web development, UI/UX design, mobile apps, technical SEO, social media management, and video editing.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "Digital Agency Services in Bengaluru — KnownLabs",
     description:
       "Explore KnownLabs agency services in Bengaluru: custom web development, UI/UX design, mobile apps, technical SEO, social media management, and video editing.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 

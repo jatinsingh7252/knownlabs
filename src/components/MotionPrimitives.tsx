@@ -28,9 +28,20 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const reduced = useReducedMotion();
-  const [shown, setShown] = useState(immediate || Boolean(reduced));
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(immediate);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
+
+  useEffect(() => {
+    if (skipMotion) {
+      setShown(true);
+      return;
+    }
     if (shown) return;
     const el = ref.current;
     if (!el) return;
@@ -38,7 +49,7 @@ export function Reveal({
     const checkVisible = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.top <= vh - 24) {
+      if (rect.top <= vh + 40) {
         setShown(true);
         return true;
       }
@@ -57,7 +68,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 40px 0px" }
     );
     io.observe(el);
 
@@ -73,17 +84,9 @@ export function Reveal({
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, [shown]);
+  }, [shown, skipMotion]);
 
   const Component = motion[as];
-
-  if (reduced) {
-    return (
-      <div className={className} style={style}>
-        {children}
-      </div>
-    );
-  }
 
   return (
     <Component
@@ -91,23 +94,27 @@ export function Reveal({
       className={className}
       style={style}
       initial={
-        immediate
-          ? { opacity: 0, y: 14, scale: 0.985 }
-          : { opacity: 0, y: 24, scale: 0.97 }
+        skipMotion
+          ? false
+          : immediate
+            ? { opacity: 1, y: 8 }
+            : { opacity: 0, y: 18, scale: 0.985 }
       }
       animate={
-        shown
+        skipMotion || shown
           ? { opacity: 1, y: 0, scale: 1 }
-          : immediate
-            ? { opacity: 0, y: 14, scale: 0.985 }
-            : { opacity: 0, y: 24, scale: 0.97 }
+          : { opacity: 0, y: 18, scale: 0.985 }
       }
-      transition={{
-        type: "spring",
-        stiffness: 260,
-        damping: 24,
-        delay,
-      }}
+      transition={
+        skipMotion
+          ? { duration: 0 }
+          : {
+              type: "spring",
+              stiffness: 280,
+              damping: 26,
+              delay,
+            }
+      }
     >
       {children}
     </Component>
@@ -124,20 +131,29 @@ export function MaskReveal({
   className?: string;
 }) {
   const reduced = useReducedMotion();
-  if (reduced) {
-    return <span className={className}>{children}</span>;
-  }
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
+
   return (
     <motion.span
       className={className}
       style={{ display: "inline" }}
-      initial={{ opacity: 0, y: 10 }}
+      initial={skipMotion ? false : { opacity: 0.9, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.42,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={
+        skipMotion
+          ? { duration: 0 }
+          : {
+              duration: 0.36,
+              delay,
+              ease: [0.22, 1, 0.36, 1],
+            }
+      }
     >
       {children}
     </motion.span>
@@ -154,30 +170,33 @@ const HERO_CRAFTS = [
 
 export function HeroWordRotator() {
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [idx, setIdx] = useState(0);
 
   useEffect(() => {
-    if (reduced) return;
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
+
+  useEffect(() => {
+    if (skipMotion) return;
     const timer = window.setInterval(() => {
       setIdx((prev) => (prev + 1) % HERO_CRAFTS.length);
     }, 2400);
     return () => window.clearInterval(timer);
-  }, [reduced]);
-
-  if (reduced) {
-    return <span className="rotator-pill">{HERO_CRAFTS[0]}</span>;
-  }
+  }, [skipMotion]);
 
   return (
     <span className="rotator-wrap" aria-live="polite">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={HERO_CRAFTS[idx]}
           className="rotator-pill"
-          initial={{ y: 12, opacity: 0 }}
+          initial={skipMotion ? false : { y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -12, opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          exit={skipMotion ? undefined : { y: -12, opacity: 0 }}
+          transition={{ duration: skipMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
           {HERO_CRAFTS[idx]}
         </motion.span>
@@ -196,6 +215,13 @@ export interface HeroTileItem {
 
 export function HeroMosaic({ tiles }: { tiles: HeroTileItem[] }) {
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   return (
     <div className="hlite-mosaic">
@@ -204,16 +230,20 @@ export function HeroMosaic({ tiles }: { tiles: HeroTileItem[] }) {
           key={tile.num}
           href="#services"
           className={`mosaic-tile ${tile.tone}`}
-          initial={reduced ? undefined : { opacity: 0, y: 14, scale: 0.96 }}
-          animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
-          transition={{
-            type: "spring",
-            stiffness: 260,
-            damping: 22,
-            delay: 0.14 + i * 0.055,
-          }}
+          initial={skipMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={
+            skipMotion
+              ? { duration: 0 }
+              : {
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 22,
+                  delay: 0.14 + i * 0.055,
+                }
+          }
           whileHover={
-            reduced
+            skipMotion
               ? undefined
               : {
                   y: -4,
@@ -221,7 +251,7 @@ export function HeroMosaic({ tiles }: { tiles: HeroTileItem[] }) {
                   transition: { type: "spring", stiffness: 360, damping: 20 },
                 }
           }
-          whileTap={reduced ? undefined : { scale: 0.98 }}
+          whileTap={skipMotion ? undefined : { scale: 0.98 }}
         >
           <div className="mosaic-top">
             <span>{tile.num}</span>
@@ -229,7 +259,7 @@ export function HeroMosaic({ tiles }: { tiles: HeroTileItem[] }) {
               className={`mosaic-shape${tile.round ? " round" : ""}`}
               aria-hidden="true"
               animate={
-                reduced
+                skipMotion
                   ? undefined
                   : { rotate: tile.round ? [0, 360] : [0, 90, 0] }
               }

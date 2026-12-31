@@ -19,8 +19,15 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -58,14 +65,18 @@ export function Navbar() {
           className="site"
           id="nav"
           aria-label="Primary navigation"
-          initial={reduced ? undefined : { y: -28, opacity: 0, scale: 0.96 }}
-          animate={reduced ? undefined : { y: 0, opacity: 1, scale: 1 }}
-          transition={{ type: "spring", stiffness: 320, damping: 24 }}
+          initial={skipMotion ? false : { y: -22, opacity: 0.92, scale: 0.97 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          transition={
+            skipMotion
+              ? { duration: 0 }
+              : { type: "spring", stiffness: 320, damping: 24 }
+          }
         >
           <div className="nav-inner">
             <motion.div
-              whileHover={reduced ? undefined : { scale: 1.03 }}
-              whileTap={reduced ? undefined : { scale: 0.97 }}
+              whileHover={skipMotion ? undefined : { scale: 1.03 }}
+              whileTap={skipMotion ? undefined : { scale: 0.97 }}
             >
               <Link className="brand" href="/" aria-label="KnownLabs home">
                 <img
@@ -86,8 +97,8 @@ export function Navbar() {
                 return (
                   <li key={item.href}>
                     <motion.div
-                      whileHover={reduced ? undefined : { y: -1 }}
-                      whileTap={reduced ? undefined : { scale: 0.96 }}
+                      whileHover={skipMotion ? undefined : { y: -1 }}
+                      whileTap={skipMotion ? undefined : { scale: 0.96 }}
                       transition={{ type: "spring", stiffness: 420, damping: 26 }}
                     >
                       <Link
@@ -119,8 +130,8 @@ export function Navbar() {
                 href={talkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={reduced ? undefined : { y: -1, scale: 1.02 }}
-                whileTap={reduced ? undefined : { scale: 0.96 }}
+                whileHover={skipMotion ? undefined : { y: -1, scale: 1.02 }}
+                whileTap={skipMotion ? undefined : { scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 380, damping: 22 }}
               >
                 <span className="nav-cta-arrow" aria-hidden="true">
@@ -136,7 +147,7 @@ export function Navbar() {
                 aria-expanded={menuOpen}
                 aria-controls="mmenu"
                 onClick={() => setMenuOpen(true)}
-                whileTap={reduced ? undefined : { scale: 0.92 }}
+                whileTap={skipMotion ? undefined : { scale: 0.92 }}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 7h16M4 12h16M4 17h16" />
@@ -152,11 +163,13 @@ export function Navbar() {
           <motion.div
             className="mmenu open"
             id="mmenu"
-            aria-hidden={!menuOpen}
-            initial={reduced ? undefined : { opacity: 0, y: -16 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            initial={skipMotion ? false : { opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={skipMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: skipMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mmenu-top">
               <span className="mmenu-brand">
@@ -167,6 +180,7 @@ export function Navbar() {
                 id="mclose"
                 type="button"
                 aria-label="Close menu"
+                aria-expanded={true}
                 onClick={() => setMenuOpen(false)}
               >
                 ✕
@@ -176,11 +190,11 @@ export function Navbar() {
               {NAV_ITEMS.map((item, idx) => (
                 <motion.div
                   key={item.href}
-                  initial={reduced ? undefined : { opacity: 0, x: -16 }}
-                  animate={reduced ? undefined : { opacity: 1, x: 0 }}
+                  initial={skipMotion ? false : { opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{
-                    duration: 0.22,
-                    delay: 0.04 + idx * 0.035,
+                    duration: skipMotion ? 0 : 0.22,
+                    delay: skipMotion ? 0 : 0.04 + idx * 0.035,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
@@ -199,9 +213,9 @@ export function Navbar() {
               href={talkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              initial={reduced ? undefined : { opacity: 0, y: 12 }}
-              animate={reduced ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: 0.28 }}
+              initial={skipMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: skipMotion ? 0 : 0.25, delay: skipMotion ? 0 : 0.28 }}
             >
               Let&apos;s Talk →
             </motion.a>

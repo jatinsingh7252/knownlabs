@@ -1,12 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { FaqItem } from "@/lib/supabase";
 
 export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const skipMotion = mounted && Boolean(reduced);
 
   return (
     <div className="faq-list">
@@ -37,12 +44,10 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
               {isOpen ? (
                 <motion.div
                   className="faq-a"
-                  initial={reduced ? undefined : { height: 0, opacity: 0 }}
-                  animate={
-                    reduced ? undefined : { height: "auto", opacity: 1 }
-                  }
-                  exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  initial={skipMotion ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={skipMotion ? undefined : { height: 0, opacity: 0 }}
+                  transition={{ duration: skipMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <p>{faq.answer}</p>
                 </motion.div>

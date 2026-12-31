@@ -17,11 +17,20 @@ export const metadata: Metadata = {
     title: "Client Case Studies & Web Projects — KnownLabs Bengaluru",
     description:
       "Explore client case studies built by KnownLabs in Bengaluru — custom healthcare portals, non-profit websites, UI/UX design, and fast mobile-first engineering.",
+    images: [
+      {
+        url: "/assets/img/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KnownLabs — Full-Stack Digital Agency, Bengaluru",
+      },
+    ],
   },
   twitter: {
     title: "Client Case Studies & Web Projects — KnownLabs Bengaluru",
     description:
       "Explore client case studies built by KnownLabs in Bengaluru — custom healthcare portals, non-profit websites, UI/UX design, and fast mobile-first engineering.",
+    images: ["/assets/img/og-image.png"],
   },
 };
 
